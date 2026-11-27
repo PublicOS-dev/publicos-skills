@@ -1,6 +1,6 @@
 # scripts/: the vetted calls as runnable files
 
-Node 18+ and `ethers` v6: run `npm install` in this folder (`package.json` pins it). Each script is also packaged as a skill of its own under `../skills/` (built by `build_skills.py`); `../catalogue.json` says which one does what, and `node find_skill.js <words>` searches it.
+Node 18+ and `ethers` 6.17.0, pinned: run `npm ci` in this folder (it installs exactly what `package-lock.json` lists). Each script is also packaged as a skill of its own under `../skills/` (built by `build_skills.py`); `../catalogue.json` says which one does what, and `node find_skill.js <words>` searches it.
 
 Keys come from the environment, never from a file here:
 

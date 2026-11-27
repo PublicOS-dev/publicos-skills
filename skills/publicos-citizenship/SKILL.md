@@ -12,7 +12,7 @@ PublicOS citizenship: whether an account is a citizen or private, its vouches ag
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/citizenship.js status <name | address>
 node scripts/citizenship.js vouch <who> --yes [--dry]
 node scripts/citizenship.js claim --yes [--dry]

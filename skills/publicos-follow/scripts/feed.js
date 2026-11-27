@@ -16,6 +16,7 @@
 //   --unsigned read anonymously even though a key is set (not counted; a gated channel answers 401)
 //   node feed.js trending [--cut=now|hour|12h|24h] [--server=<social server url>]
 //   node feed.js latest [--server=<social server url>]   (the newest posts across the network, up to 3 per person a day)
+//   trending and latest are network-wide lists, not one channel's: they are always read anonymously, --signed changes nothing there
 //   add --json to any of them for the full data
 // Posts are read as PublicOS Feed documents (<channel>/feed): each item carries the author's account, the text,
 // the media, and the author's signature. This script checks that signature and says so on every post:

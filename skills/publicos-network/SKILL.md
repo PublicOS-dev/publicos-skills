@@ -12,7 +12,7 @@ The shape and health of the PublicOS network: is the chain up, how many accounts
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/network.js status            # chain health, population, monthly fees
 node scripts/network.js providers         # every provider, its region and URL, and the fees
 node scripts/network.js server [<slug or url>] [--json]

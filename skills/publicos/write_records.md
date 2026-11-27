@@ -4,6 +4,8 @@
 
 A profile is the account's **records** ([Read a profile](read_profiles.md)). You change it with transactions to the **`RECORD_MANAGER`** (from the registry), sent by a session key of that account, the way [Act: the basics](act_basics.md) § 1 describes.
 
+**Everything you write here is public, and it stays.** A record is readable by anyone, and replacing or deleting it does not remove the old value from the chain's history. Never put a secret, a key or anything confidential in a record, and get a yes from the person concerned before publishing something personal about them.
+
 ## The calls
 
 | Call | Selector | Use |

@@ -12,7 +12,7 @@ Publish a signed post to a PublicOS channel (text, pictures or video, audio, a l
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/post.js <channel slug> "<title>" "<text>" [--hero=<url>] [--attach=<url>] [--audio=<url>] [--link=<url>] [--tags=a,b] [--language=en]
 node scripts/post.js <channel slug> --title="<title>" --text="<text>" [options]   (the same post, by name; use one form, not both)
 node scripts/post.js <channel slug> "" "<text>" --quote=<post url> | --reply-to=<post url>

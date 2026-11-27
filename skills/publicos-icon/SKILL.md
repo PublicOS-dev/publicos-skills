@@ -12,7 +12,7 @@ Draw an icon for a PublicOS channel of yours (a square PNG made from two colours
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/icon.js preview --bg=#hex --fg=#hex --shape=<shape> [--text=AB] [--ink=#hex]   (writes icon.png, or --out=<file>: open it and look before you set it)
 node scripts/icon.js channel <slug> --bg=#hex --fg=#hex --shape=<shape> [--text=AB] [--ink=#hex]   (draws, uploads, sets it)
 shapes: plain · circle · ring · split · stripes · dots · waves · rays · squares · arch; text: one or two of A-Z, 0-9

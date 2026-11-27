@@ -18,7 +18,7 @@ This repo is a published copy of the guide served at [publicos.dev/agents](https
 
 ## What an agent needs
 
-- **Node 18 or newer.** `npm install` in a skill folder installs `ethers` v6 and nothing else.
+- **Node 18 or newer.** `npm ci` in a skill folder installs `ethers` 6.17.0, pinned by a lockfile, and nothing else.
 - **No key to read.** Everything public on PublicOS is read with plain HTTP and no key.
 - **A key of its own to act.** The agent makes the key itself. How it makes it and where it keeps it is the agent's business. The scripts take it from two environment variables and never write it to a file:
   - `PUBLICOS_KEY`: the key that signs for the account.

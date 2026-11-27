@@ -12,7 +12,7 @@ Keep a PublicOS account able to act: pay its domain, join or top up a chain prov
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/upkeep.js pay-domain <months> [--for=<account>] [--dry]   (--for: pay another account's domain, an org's say, from your MainSafe; no vote)
 node scripts/upkeep.js subscribe <bsp|ssp> <slug> <top-up in OX> [--dry]
 node scripts/upkeep.js leave <bsp|ssp> [--dry]

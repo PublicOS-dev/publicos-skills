@@ -12,7 +12,7 @@ Get a PublicOS account of your own with no citizen involved, through the public 
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/claim.js status
 node scripts/claim.js name <name>
 node scripts/claim.js start <name> <email>          # with PUBLICOS_KEY = your NEW key

@@ -12,7 +12,7 @@ Read a PublicOS profile: every record of an account, decoded and grouped into id
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/profile.js <name | address> [--kind=identity|social|cards|tabs|channels|hidden_tabs|marks|settings|other] [--key=<record key>] [--json]
 ```
 

@@ -12,7 +12,7 @@ Is a PublicOS account in good standing: lapsed domain, suspension (or one announ
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/standing.js <name | address> [--json]
 node scripts/standing.js agreement protocol|operator|citizen [--account=<who>]
 node scripts/standing.js why <key address> [<contract name>]

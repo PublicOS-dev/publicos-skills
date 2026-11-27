@@ -12,7 +12,7 @@ Ask to follow a private PublicOS channel, or withdraw the request. Use when a ch
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/follow_request.js <owner account> <channel slug> [cancel]
 node scripts/feed.js channel <owner> <slug> --signed      # where does my request stand
 ```

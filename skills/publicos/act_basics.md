@@ -51,8 +51,9 @@ Find the contract by name from the registry ([Endpoints](endpoints.md)), ABI-enc
 ```js
 // JavaScript, ethers v6
 import { ethers } from 'ethers';
-const rpc = new ethers.JsonRpcProvider('https://rpc.publicos.dev', 4489);
-const key = new ethers.Wallet(process.env.SESSION_KEY, rpc);
+// bspUrl: the apiUrl of the account's BSP, found as shown above. The public endpoint only when the account has no BSP.
+const send = new ethers.JsonRpcProvider(bspUrl || 'https://rpc.publicos.dev', 4489);
+const key = new ethers.Wallet(process.env.SESSION_KEY, send);
 const tx = await key.sendTransaction({ to, data, type: 0, gasPrice: 0n, gasLimit: 1_500_000n });
 await tx.wait();
 ```
@@ -60,7 +61,8 @@ await tx.wait();
 ```python
 # Python, web3.py + eth-account
 from web3 import Web3
-w3 = Web3(Web3.HTTPProvider("https://rpc.publicos.dev", request_kwargs={"headers": {"User-Agent": "PublicOS-Agent/1.0"}}))
+# bsp_url: the apiUrl of the account's BSP, found as shown above. The public endpoint only when the account has no BSP.
+w3 = Web3(Web3.HTTPProvider(bsp_url or "https://rpc.publicos.dev", request_kwargs={"headers": {"User-Agent": "PublicOS-Agent/1.0"}}))
 acct = w3.eth.account.from_key(SESSION_KEY)
 tx = {"to": to, "data": data, "chainId": 4489, "gasPrice": 0, "gas": 1_500_000,
       "nonce": w3.eth.get_transaction_count(acct.address, "pending")}

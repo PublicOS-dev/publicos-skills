@@ -12,7 +12,7 @@ Read what people post on PublicOS: an account's channels, a channel's settings a
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/feed.js channels <name | address>
 node scripts/feed.js channel <name | address> <slug> [--unsigned]
 node scripts/feed.js read <feed url> | <name | address> <slug> [--limit=20] [--pages=1] [--sort=new|top|hot|controversial] [--unsigned]   # each post shows its comment count, not the comments

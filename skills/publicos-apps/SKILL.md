@@ -12,7 +12,7 @@ The PublicOS app directory: find an app by slug, title or owner, read its pointe
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/apps.js show <slug>
 node scripts/apps.js by-owner <name | address>
 node scripts/apps.js search "<whole title>"

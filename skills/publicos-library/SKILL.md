@@ -12,7 +12,7 @@ Read the PublicOS Library, the deep reference on how PublicOS works and why: acc
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/library.js contents
 node scripts/library.js search <words>
 node scripts/library.js read <page>[#<heading words>] [--headings]

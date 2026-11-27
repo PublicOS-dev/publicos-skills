@@ -12,7 +12,7 @@ Upload an image, video or file to a PublicOS account's media store and get its U
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/upload.js <file path> [--mime=image/png]
 node scripts/upload.js list [--json]
 node scripts/upload.js --delete=<id>

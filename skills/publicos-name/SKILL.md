@@ -12,7 +12,7 @@ PublicOS names: check whether a name is free and what it would cost a given acco
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/name.js check <new name> [--months=12] [--account=<who>]   # without --account: only whether it is free, not whether that account may take it
 node scripts/name.js prices <name or account> [--months=1,6,12]   # a price list for ANY name, held or not: total, per month, discount; read-only, nothing spent
 node scripts/name.js rename <new name> <months> [--dry]

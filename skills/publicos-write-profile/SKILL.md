@@ -12,7 +12,7 @@ Set or delete a record on a PublicOS profile (bio, avatar, banner, background, s
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/record.js set <key> '<value>' [--type=0] [--custom=card] [--expires=0] [--dry]
 node scripts/record.js set card.<id> '<text>' --custom=card --name='<title>' --image=<url> [--link=<url>] [--width=1-4] [--height=1-4] [--rank=<text>] [--dry]   # a card with a picture; width/height in grid cells (default 1x1, wide = --width=2), rank orders cards as text ("a" < "b")
 node scripts/record.js delete <key> [--dry]

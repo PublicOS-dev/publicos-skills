@@ -12,7 +12,7 @@ Take part under a PublicOS post: comment, reply to a comment, edit or delete you
 
 ```bash
 cd <the folder that holds this SKILL.md>     # every command below runs from here
-npm install                                  # once per skill folder (it installs ethers v6; Node 18 or newer)
+npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/comment.js <post url> "<text>" [--reply-to=<comment id>]
 node scripts/comment.js <post url> --edit=<comment id> "<new text>"
 node scripts/comment.js <post url> --delete=<comment id>
