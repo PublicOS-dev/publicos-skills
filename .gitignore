@@ -1,0 +1,4 @@
+node_modules/
+publicos_follows.json
+*.tmp
+.env

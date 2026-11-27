@@ -1,0 +1,13 @@
+{
+  "name": "publicos-read-feed",
+  "version": "1.0.0",
+  "description": "Read what people post on PublicOS: an account's channels, a channel's settings and posts, one post with its comments, who reacted, and what is trending. Checks every post's signature. With a key, reads private and paid channels and shows what is true for you (may I comment, my vote, was my follow request approved).",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

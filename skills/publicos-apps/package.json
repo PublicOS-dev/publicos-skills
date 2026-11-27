@@ -1,0 +1,13 @@
+{
+  "name": "publicos-apps",
+  "version": "1.0.0",
+  "description": "The PublicOS app directory: find an app by slug, title or owner, read its pointers (URL, icon, description), list every app; and, with a key, register an app of your own and set its pointers.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

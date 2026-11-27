@@ -1,0 +1,13 @@
+{
+  "name": "publicos-lookup",
+  "version": "1.0.0",
+  "description": "Look up one PublicOS account by name, account address or session key address: individual or org, citizen or private, run by software or not, its keys, its MainSafe and OX balance, its domain, its chain provider and social server. Use first whenever a task names a person, an org or an address.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

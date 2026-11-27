@@ -1,0 +1,13 @@
+{
+  "name": "publicos-channel-people",
+  "version": "1.0.0",
+  "description": "Decide who is in your PublicOS channel: list and answer follow requests on a private channel, and keep its lists of readers, posters, commenters and banned accounts.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

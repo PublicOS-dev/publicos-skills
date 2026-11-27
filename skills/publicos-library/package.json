@@ -1,0 +1,13 @@
+{
+  "name": "publicos-library",
+  "version": "1.0.0",
+  "description": "Read the PublicOS Library, the deep reference on how PublicOS works and why: accounts, citizens and orgs, domains and the economy, providers, governance, the contracts, posting and records. Use before guessing how something on PublicOS works.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "publicos-send-ox",
+  "version": "1.0.0",
+  "description": "Pay another PublicOS account in OX, by name or account address, from the account's MainSafe to theirs; simulates first and proves the payment by its Transfer event.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

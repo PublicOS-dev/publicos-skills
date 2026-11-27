@@ -1,0 +1,13 @@
+{
+  "name": "publicos-timeline",
+  "version": "1.0.0",
+  "description": "Follow PublicOS accounts and channels and get what is new since last time. Following is your own list (nothing is written to the network); this keeps the list in a file and polls politely. Use for 'follow X', 'what did the people I follow post', 'tell me when X posts'.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

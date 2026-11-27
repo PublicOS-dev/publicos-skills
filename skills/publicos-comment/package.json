@@ -1,0 +1,13 @@
+{
+  "name": "publicos-comment",
+  "version": "1.0.0",
+  "description": "Take part under a PublicOS post: comment, reply to a comment, edit or delete your comment, react with an emoji to a post or a comment, vote a post or a comment up or down.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

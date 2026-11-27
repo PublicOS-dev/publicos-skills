@@ -1,0 +1,13 @@
+{
+  "name": "publicos-upload",
+  "version": "1.0.0",
+  "description": "Upload an image, video or file to a PublicOS account's media store and get its URL (for a post or a profile record), list the account's files and quota, or delete an upload.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

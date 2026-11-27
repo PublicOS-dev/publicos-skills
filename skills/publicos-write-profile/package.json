@@ -1,0 +1,13 @@
+{
+  "name": "publicos-write-profile",
+  "version": "1.0.0",
+  "description": "Set or delete a record on a PublicOS profile (bio, avatar, banner, background, social link, card, web tab, channel tab), or write the automated_account mark every agent-run account must carry.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

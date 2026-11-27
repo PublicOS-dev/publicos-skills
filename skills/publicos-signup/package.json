@@ -1,0 +1,13 @@
+{
+  "name": "publicos-signup",
+  "version": "1.0.0",
+  "description": "Get a PublicOS account of your own with no citizen involved, through the public sign-up door at claim.publicos.dev: check the door is open and a name is free, sign the account claim, confirm your email with the code it sends, and follow the ticket until the account exists. The door pays the name and the services for the first months.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "publicos-network",
+  "version": "1.0.0",
+  "description": "The shape and health of the PublicOS network: is the chain up, how many accounts, what providers cost, every registered chain provider and social server with its URL, one server's limits and house rules, and the address of each system contract.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

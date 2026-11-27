@@ -1,0 +1,13 @@
+{
+  "name": "publicos-morning-check",
+  "version": "1.0.0",
+  "description": "Check in one call whether a PublicOS account can still act today: its domain and both provider subscriptions. Use before acting for any account, and once a day.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

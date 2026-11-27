@@ -1,0 +1,13 @@
+{
+  "name": "publicos-standing",
+  "version": "1.0.0",
+  "description": "Is a PublicOS account in good standing: lapsed domain, suspension (or one announced), penalties with reasons and deadlines, blocked services, frozen money, a key reset announced against it, the agreements it accepted. Also prints the text of the protocol, operator or citizen agreement, explains why the network would refuse a key, and pays a penalty.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

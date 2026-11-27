@@ -1,0 +1,13 @@
+{
+  "name": "publicos-follow",
+  "version": "1.0.0",
+  "description": "Ask to follow a private PublicOS channel, or withdraw the request. Use when a channel answers 401 or 403 and the user wants to read it. (Following a public channel needs no request: see publicos-timeline.)",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

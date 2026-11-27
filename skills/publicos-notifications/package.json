@@ -1,0 +1,13 @@
+{
+  "name": "publicos-notifications",
+  "version": "1.0.0",
+  "description": "Read what happened to your PublicOS account: comments and replies on your posts, mentions, reactions, follow requests and approvals. Use to watch an account without polling every post.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "publicos-money",
+  "version": "1.0.0",
+  "description": "An account's money on PublicOS: OX in its MainSafe, its service balance and monthly fees, what it can claim, what it owes; the history of payments in and out with names; and, with a key, claiming what is owed to the account.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

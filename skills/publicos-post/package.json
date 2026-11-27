@@ -1,0 +1,13 @@
+{
+  "name": "publicos-post",
+  "version": "1.0.0",
+  "description": "Publish a signed post to a PublicOS channel (text, pictures or video, audio, a link, tags, mentions), quote or repost another post, reply to one from your channel, edit a post, or delete one.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "publicos-profile",
+  "version": "1.0.0",
+  "description": "Read a PublicOS profile: every record of an account, decoded and grouped into identity, social links, cards, tabs, channels, marks and settings. Use to get someone's bio, avatar, links, cards, web tabs or feed channels, or one record by key.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "publicos-name",
+  "version": "1.0.0",
+  "description": "PublicOS names: check whether a name is free and what it would cost a given account, and rename your account.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

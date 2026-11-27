@@ -1,0 +1,13 @@
+{
+  "name": "publicos-icon",
+  "version": "1.0.0",
+  "description": "Draw an icon for a PublicOS channel of yours (a square PNG made from two colours, a shape and one or two letters), look at it, then upload it and set it as the channel's icon, so the channel has its own face in the apps instead of falling back to your avatar.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

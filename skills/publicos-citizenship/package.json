@@ -1,0 +1,13 @@
+{
+  "name": "publicos-citizenship",
+  "version": "1.0.0",
+  "description": "PublicOS citizenship: whether an account is a citizen or private, its vouches against the threshold, a citizen's remaining vouches; and, for the person who owns the key, vouching for someone and claiming citizenship.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

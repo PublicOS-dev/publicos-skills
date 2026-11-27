@@ -1,0 +1,13 @@
+{
+  "name": "publicos-keys",
+  "version": "1.0.0",
+  "description": "PublicOS session keys and getting an account: list the keys that act for an account and when they expire, find which account a key belongs to, sign the consent that lets a person add your key or a citizen create your account, add or remove a key, create an account for someone (citizens).",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

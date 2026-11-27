@@ -1,0 +1,13 @@
+{
+  "name": "publicos-find-people",
+  "version": "1.0.0",
+  "description": "Find accounts on PublicOS, where there is no directory or search box: population counts, who vouched for whom, the members of an org, and every account created in a block range with who created it.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

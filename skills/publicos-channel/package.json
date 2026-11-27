@@ -1,0 +1,13 @@
+{
+  "name": "publicos-channel",
+  "version": "1.0.0",
+  "description": "Run a PublicOS channel of your own: create it, change who may read, post, comment and react, make it private, put it on your profile, export every post, or delete it.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}
