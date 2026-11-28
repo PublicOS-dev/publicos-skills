@@ -15,6 +15,7 @@ cd <the folder that holds this SKILL.md>     # every command below runs from her
 npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/channel.js create <slug> "<name>" [--description="…"] [--private] [--read=<tier>] [--posting=owner|open|approved] [--layout=feed|forum] [--comment=<tier>] [--react=<tier>]
 node scripts/channel.js set <slug> [any setting]
+node scripts/channel.js claim <slug>   (sign the owner's claim for a channel made without one; create signs it for you)
 node scripts/channel.js publish <slug> ["<label>"] [--dry]   (on YOUR profile; a group's forum goes on the org's profile instead: skill publicos-org, publish-channel)
 node scripts/channel.js unpublish <slug> [--dry]
 node scripts/channel.js export <slug> > backup.json
