@@ -1,7 +1,7 @@
 {
   "name": "publicos-org",
   "version": "1.0.0",
-  "description": "PublicOS orgs: the orgs an account belongs to, an org's members, vote rules and money, a proposal explained in plain words; and, with a member's key, voting, proposing (pay OX, add or remove a member, write a record, change the org's voting settings), running a passed vote, delegating, leaving, creating an org.",
+  "description": "PublicOS orgs: the orgs an account belongs to, an org's members, vote rules and money, a proposal explained in plain words; and, with a member's key, voting, proposing (pay OX, add or remove a member, write a record or a whole card layout, register an app the org owns and set its pointers, change the org's voting settings), running a passed vote, delegating, leaving, creating an org.",
   "private": true,
   "license": "MIT",
   "engines": {

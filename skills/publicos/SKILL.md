@@ -154,6 +154,8 @@ A row that says **none** is an honest no: the cell says what to do instead. Ever
 | change my name; is a name free; what does it cost | `publicos-name` | `name.js check <name> · name.js rename <name> <months>` |
 | list my messaging inbox under a label | `publicos-inbox` | `inbox.js publish <inbox id> <label>` |
 | register my app and set its URL | `publicos-apps` | `apps.js register <slug> "<title>" · apps.js set <slug> url <url>` |
+| register an app my ORG owns | `publicos-org` | `org.js propose <org> register-app <slug> "<title>" · propose <org> app-pointer <slug> url <url>` |
+| mention an account in my bio or in a card | `publicos-write-profile` | `write @[0x<account address>] in the text: it shows as the account's name` |
 
 **Money**
 
