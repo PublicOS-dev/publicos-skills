@@ -68,6 +68,8 @@ These are `ORG_MANAGER.startVote` with action 16 (register: `keyParam` = slug, `
 
 **What makes it show.** The mobile app gives an app a tab on its owner's profile only when it has a `url` pointer; the desktop app and publicos.dev also show an app that has only store or download links, as a button that opens outside. publicos.dev shows the `url` inside a frame, so a server that forbids framing (`X-Frame-Options`, or a `frame-ancestors` rule) shows a blank tab there. The `icon` is an image URL you host yourself.
 
+**A full example.** The public org `Chess` owns the app `chess` (pointers `url`, `description`, `category_one`), and the game behind it is public as a quick start for builders: https://github.com/PublicOS-dev/game_kit (game server, web client, store app, PublicOS sign-in; its README has these steps for your own game).
+
 **The app's link.** `https://publicos.dev/publicosAddress/<owner>/app/<slug>` opens the app's tab on its owner's profile.
 
 ## List every app
