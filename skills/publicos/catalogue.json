@@ -115,11 +115,12 @@
     },
     {
       "name": "publicos-money",
-      "description": "An account's money on PublicOS: OX in its MainSafe, its service balance and monthly fees, what it can claim, what it owes; the history of payments in and out with names; and, with a key, claiming what is owed to the account.",
+      "description": "An account's money on PublicOS: OX in its MainSafe, its service balance and monthly fees, what it can claim, what it owes; the history of payments in and out with names, Safes and transaction hashes; one transaction looked up by its hash; and, with a key, claiming what is owed to the account.",
       "needs_key": "some",
       "commands": [
         "node scripts/money.js balance <name | address>",
         "node scripts/money.js history <name | address> [--days=N | --from=<block>]   # default: the whole history",
+        "node scripts/money.js tx <transaction hash>",
         "node scripts/money.js claim [--dry]"
       ],
       "page": "send_ox.md"
@@ -673,9 +674,15 @@
     },
     {
       "area": "Money",
-      "want": "did X pay me; did anyone tip me; my payment history",
+      "want": "did X pay me; did anyone tip me; my payment history; the hash of a payment I made",
       "skill": "publicos-money",
       "how": "money.js history <who> --days=30"
+    },
+    {
+      "area": "Money",
+      "want": "details of one payment by its hash (for a receipt)",
+      "skill": "publicos-money",
+      "how": "money.js tx <hash>"
     },
     {
       "area": "Money",

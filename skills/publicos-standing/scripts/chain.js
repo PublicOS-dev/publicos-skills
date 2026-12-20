@@ -61,7 +61,7 @@ async function sspUrl(acct) {
   if (process.env.PUBLICOS_SSP) return process.env.PUBLICOS_SSP.replace(/\/$/, '');
   const subs = new ethers.Contract(await contractAddress('SUBS_MEMORY'), ['function slugOf(uint8,address) view returns (string)'], pub);
   const slug = await subs.slugOf(1, ethers.getAddress(acct));
-  if (!slug) throw new Error(`${acct} has no social server (SSP) subscription`);
+  if (!slug) throw new Error(`${acct} has no social server (SSP) subscription. Pick one with skill publicos-network (node scripts/network.js providers), then subscribe with skill publicos-upkeep: node scripts/upkeep.js subscribe ssp <slug> <topUp OX>`);
   const reg = new ethers.Contract(await contractAddress('SOCIAL_SERVER_REGISTRY_MEMORY'),
     ['function getSocialServerBySlug(string) view returns (tuple(bool exists, string slug, string title, string apiUrl, string region, address owner))'], pub);
   const ssp = await reg.getSocialServerBySlug(slug);
@@ -77,19 +77,29 @@ async function whyRejected(from, to) {
 
 // The contracts' custom errors, so a refusal reads as words instead of "unknown custom error".
 // The ones an account meets in normal use carry a plain explanation.
-const CUSTOM_ERRORS = new ethers.Interface([
-  'error Gov_AlreadyVoted(uint256 id, address voter)', 'error Gov_BadCooldown()', 'error Gov_BadDuration()', 'error Gov_BadMaxOpen()',
-  'error Gov_BadQuorum()', 'error Gov_BadReason()', 'error Gov_NotClosable(uint256 id)', 'error Gov_NotOpen(uint256 id)',
-  'error Gov_ProposerHasOpenVote(address proposer, address org)', 'error Gov_ProposerInCooldown(address proposer, address org, uint256 until)',
-  'error Gov_TooManyOpenVotes(address org, uint256 maxOpen)', 'error Gov_UnknownProposal(uint256 id)', 'error Gov_ZeroWeight(address voter, address org)',
-  'error VW_AlreadyMember(address account, address org)', 'error VW_DelegateeNotMember(address delegatee, address org)',
-  'error VW_NotMember(address account, address org)', 'error VW_TooManyTagDelegations(address delegator, address org)',
+const CUSTOM_ERRORS = new ethers.Interface([   // every custom error in the contracts (57, 2026-12-15) + the token's two
   'error AdminCapReached()', 'error AlreadyAdmin()', 'error AlreadyResolved()', 'error AlreadyVoted()', 'error ElectorateTooSmall()',
-  'error EmptyInitialSet()', 'error InvalidAddress()', 'error InvalidAdmin()', 'error InvalidProposal()', 'error NoSuchPlan()', 'error NotAdmin()',
-  'error NotAuthorized()', 'error NotCitizen()', 'error PayoutUnreachable()', 'error PlanClosed()', 'error TokenNotAccepted()',
-  'error TooManyActiveProposals()', 'error VotingClosed()', 'error VotingOpen()', 'error ZeroAddress()',
+  'error EmptyInitialSet()', 'error Gov_AlreadyVoted(uint256 id, address voter)', 'error Gov_BadCooldown()', 'error Gov_BadDuration()',
+  'error Gov_BadMaxOpen()', 'error Gov_BadQuorum()', 'error Gov_BadReason()', 'error Gov_MemoryNotRegistered()', 'error Gov_NotClosable(uint256 id)',
+  'error Gov_NotOpen(uint256 id)', 'error Gov_OnlyOrgManager(address caller)', 'error Gov_OrgManagerNotRegistered()',
+  'error Gov_ProposerHasOpenVote(address proposer, address org)', 'error Gov_ProposerInCooldown(address proposer, address org, uint256 until)',
+  'error Gov_TooManyOpenVotes(address org, uint256 maxOpen)', 'error Gov_UnknownProposal(uint256 id)', 'error Gov_VoteWeightNotRegistered()',
+  'error Gov_ZeroAddress()', 'error Gov_ZeroWeight(address voter, address org)', 'error GovMem_OnlyGovernor(address caller)',
+  'error GovMem_ZeroAddress()', 'error InvalidAddress()', 'error InvalidAdmin()', 'error InvalidProposal()',
+  'error ModuleNotRegistered(bytes32 key)', 'error NoSuchPlan()', 'error NotAdmin()', 'error NotAuthorized()', 'error NotCitizen()',
+  'error NotEngine()', 'error NotManager()', 'error NotRegistrant()', 'error NotRegistry()', 'error PayoutUnreachable()', 'error PlanClosed()',
+  'error RootNotResolvable()', 'error TokenNotAccepted()', 'error TooManyActiveProposals()', 'error VotingClosed()', 'error VotingOpen()',
+  'error VW_AlreadyMember(address account, address org)', 'error VW_DelegateeNotMember(address delegatee, address org)',
+  'error VW_FutureLookup(uint256 blockNumber)', 'error VW_MemoryNotRegistered()', 'error VW_NotMember(address account, address org)',
+  'error VW_OnlyOrgManager(address caller)', 'error VW_OrgManagerNotRegistered()', 'error VW_TooManyTagDelegations(address delegator, address org)',
+  'error VW_ZeroAddress()', 'error VWM_OnlyVoteWeight(address caller)', 'error VWM_ZeroAddress()', 'error ZeroAddress()',
+  // the OX token's own errors (OpenZeppelin ERC-20), met when a MainSafe pays more than it holds
+  'error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed)',
+  'error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed)',
 ]);
 const PLAIN = {
+  ERC20InsufficientBalance: (a) => `not enough OX: the MainSafe holds ${ethers.formatEther(a.balance)} OX and this needs ${ethers.formatEther(a.needed)} OX (check with skill publicos-money: node scripts/money.js)`,
+  ERC20InsufficientAllowance: (a) => `the token was not allowed to move that much: allowance ${ethers.formatEther(a.allowance)} OX, needed ${ethers.formatEther(a.needed)} OX`,
   Gov_ProposerHasOpenVote: 'you already have a proposal in this org that is still waiting for votes; an org takes one waiting proposal per member. Wait until it passes or fails, or ask another member to propose this',
   Gov_TooManyOpenVotes: (a) => `this org already has ${a.maxOpen} proposals open, its limit; wait for one to end`,
   Gov_AlreadyVoted: (a) => `you already voted on proposal ${a.id}`,
@@ -99,6 +109,23 @@ const PLAIN = {
   Gov_ProposerInCooldown: (a) => `you withdrew a proposal here and must wait until ${new Date(Number(a.until) * 1000).toISOString().slice(0, 16)} UTC to propose again`,
   VW_AlreadyMember: 'that account is already a member',
   VW_NotMember: 'that account is not a member of this org',
+  VW_DelegateeNotMember: 'you can only delegate to a member of this org',
+  VW_TooManyTagDelegations: 'you have reached the limit of delegations in this org',
+  VW_FutureLookup: 'the proposal started in this very block, so its vote weights are not readable yet; wait one block (about 5 s) and send again',
+  Gov_NotClosable: (a) => `proposal ${a.id} cannot be closed yet`,
+  AlreadyVoted: 'you already voted in this referendum',
+  VotingClosed: 'this referendum is closed',
+  VotingOpen: 'this referendum is still open',
+  AlreadyResolved: 'this referendum is already resolved',
+  NotCitizen: 'only citizens can do this',
+  TooManyActiveProposals: 'there are too many open referendums right now; try later',
+  ElectorateTooSmall: 'there are not enough voters for this referendum yet',
+  NoSuchPlan: 'that subscription plan does not exist',
+  PlanClosed: 'that subscription plan is closed',
+  TokenNotAccepted: 'this plan does not take that token',
+  PayoutUnreachable: 'the creator cannot receive payments right now',
+  NotRegistrant: 'only the account that registered this plan can change it',
+  ModuleNotRegistered: 'a contract this call needs is not in the registry (a network problem, not yours)',
 };
 /** Turn a revert into words: the reason string, or a known custom error by name (and in plain words when it has one). */
 function explainRevert(e) {

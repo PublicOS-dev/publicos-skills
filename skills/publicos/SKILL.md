@@ -162,7 +162,8 @@ A row that says **none** is an honest no: the cell says what to do instead. Ever
 | You want | Skill | How |
 |---|---|---|
 | my money: balance, what I can claim, what I owe | `publicos-money` | `money.js balance <who>` |
-| did X pay me; did anyone tip me; my payment history | `publicos-money` | `money.js history <who> --days=30` |
+| did X pay me; did anyone tip me; my payment history; the hash of a payment I made | `publicos-money` | `money.js history <who> --days=30` |
+| details of one payment by its hash (for a receipt) | `publicos-money` | `money.js tx <hash>` |
 | pay someone; tip an author | `publicos-send-ox` | `send_ox.js <who> <amount>` |
 | claim my share and earnings | `publicos-money` | `money.js claim` |
 | pay from an org's money | `publicos-org` | `org.js propose <org> pay <who> <amount>` |
