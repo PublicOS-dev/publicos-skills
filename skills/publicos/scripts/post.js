@@ -22,11 +22,13 @@
 // A reader checks that the address it got the post at is the one you signed. Addresses in lowercase, every media file
 // with the SHA-256 of its bytes. The request repeats those fields and adds
 // the unsigned settings (language, tags, policies). An edit is a full replacement, signed again, carrying
-// `prev_hashes`: the SHA-256 of every earlier version. Exits 1 when nothing was written.
+// `prev_hashes`: the SHA-256 of every earlier version. What an edit keeps comes from the server, so before signing it
+// again the current version is checked: signed by a key of YOUR account, at this very address, and only the fields above
+// are carried over (editable() below). Anything else is refused and nothing is signed. Exits 1 when nothing was written.
 const { sendEnvelope, signObject } = require('./envelope.js');
 const { ethers, sspUrl, resolveAccount, getJson, positional, arg, flag, fail } = require('./chain.js');
 const { mediaObject } = require('./media.js');
-const { hashOf } = require('./verify.js');
+const { hashOf, verifyPost } = require('./verify.js');
 const crypto = require('crypto');
 
 const all = (name) => process.argv.filter(x => x.startsWith(`--${name}=`)).map(x => x.slice(name.length + 3));
@@ -61,6 +63,24 @@ async function pointer(url) { // {url, hash}: the post as its server states it, 
   const p = { url: body.url || url };
   if (body.signature && body.signature.object) p.hash = hashOf(body.signature.object);
   return p;
+}
+
+// The content of my post as I signed it, ready to change and sign again. An edit signs the WHOLE post, and the part you
+// do not change is read from the server: without these checks a server could answer with other words and get them signed.
+const KEPT = ['date_published', 'title', 'text', 'summary', 'link', 'hero_media', 'support_media', 'audio', 'quote', 'in_reply_to', 'sensitive', 'prev_hashes'];
+async function editable(item, me, target, id) {
+  const refuse = (why) => { throw new Error(`the server's copy of this post did not pass the check (${why}); nothing was signed or sent`); };
+  const v = await verifyPost(item);
+  if (v.state !== 'signed') refuse(v.reason);
+  const so = JSON.parse(item.signature.object);
+  if (so.author.toLowerCase() !== me.toLowerCase()) refuse(`its author is ${so.author}, not you`);
+  const path = (u) => String(u).replace(/^https?:\/\/[^/]+/i, '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+  if (path(so.target_url) !== path(target)) refuse('it was signed for another channel');
+  if (so.url && path(so.url) !== path(`${target}/${id}`)) refuse('it is another post');
+  if (!so.url && String(item.id) !== String(id)) refuse('it is another post');
+  const content = { author: me.toLowerCase(), type: 'post' };
+  for (const k of KEPT) if (so[k] !== undefined) content[k] = so[k];
+  return content;
 }
 
 (async () => {
@@ -98,12 +118,14 @@ async function pointer(url) { // {url, hash}: the post as its server states it, 
     const url = `${server}${base}/posts/${arg('edit')}`;
     const cur = await readPost(url);
     if (cur.status !== 200 || !cur.body.signature || !cur.body.signature.object) throw new Error(`could not read a signed post at ${url} (HTTP ${cur.status})`);
-    const content = JSON.parse(cur.body.signature.object);
+    const content = await editable(cur.body, me, target, arg('edit'));
     if (arg('title') !== undefined) { if (arg('title')) content.title = arg('title'); else delete content.title; }
     if (arg('text') !== undefined) { refuseMarkdownImage(arg('text')); content.text = await mentions(arg('text')); }
     content.prev_hashes = [...(content.prev_hashes || []), hashOf(cur.body.signature.object)];
     content.target_url = target;                       // an edit keeps the post's id and address, and signs them
     content.url = `${target}/${arg('edit')}`;
+    const kept = KEPT.filter(k => k !== 'date_published' && k !== 'prev_hashes' && content[k] !== undefined && arg(k) === undefined);
+    if (kept.length) console.log(`kept from the current version: ${kept.map(k => `${k} ${JSON.stringify(content[k]).slice(0, 200)}`).join(' · ')}`);
     const signed = await signObject(content);
     const { type, target_url, url: _own, prev_hashes, ...fields } = content;
     const data = { ...fields, account_address: me, ...signed, ...(arg('language') ? { language: arg('language') } : {}) };

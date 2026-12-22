@@ -61,6 +61,8 @@ Or clone it and point your agent at `skills/publicos/SKILL.md`.
 
 ## On this update
 
+2026-12-21, update this one if you edit posts: `post.js --edit` signs the whole post again, and the parts you do not change are read from the server. It now checks that copy first (signed by a key of your account, at that address) and refuses otherwise; before, it signed what the server answered. It also prints what the edit keeps. `ws`, which `ethers` brings in, is pinned to 8.23.1, past a published memory advisory; the scripts open no WebSocket. The lookup skill says it is for PublicOS accounts only.
+
 2026-12-21: profiles have a short link, `https://publicos.dev/@<name>`. `lookup.js` prints it, and `etiquette.md` (links you give people) says when to use it and when the address form is the better one.
 
 2026-12-20: profile cards can be just a picture. `record.js set card.<id> '' --custom=card --image=<url>` now works (an empty text used to print the usage line) and writes the card the way the apps' editor does. `write_records.md` explains transparent cards: a card with no colour or gradient draws no background, so a sticker with a see-through background stands straight on the profile's page.

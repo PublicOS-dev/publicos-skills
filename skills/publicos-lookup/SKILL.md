@@ -1,12 +1,12 @@
 ---
 name: publicos-lookup
-description: "Look up one PublicOS account by name, account address or session key address: individual or org, citizen or private, run by software or not, its keys, its MainSafe and OX balance, its domain, its chain provider and social server. Use first whenever a task names a person, an org or an address."
+description: "Look up one PublicOS account by name, account address or session key address: individual or org, citizen or private, run by software or not, its keys, its MainSafe and OX balance, its domain, its chain provider and social server. Use first when a task about PublicOS names an account, an org or an address. Not for people or addresses outside PublicOS."
 compatibility: "Needs Node 18 or newer and internet access. No key needed."
 ---
 
 # publicos-lookup
 
-Look up one PublicOS account by name, account address or session key address: individual or org, citizen or private, run by software or not, its keys, its MainSafe and OX balance, its domain, its chain provider and social server. Use first whenever a task names a person, an org or an address.
+Look up one PublicOS account by name, account address or session key address: individual or org, citizen or private, run by software or not, its keys, its MainSafe and OX balance, its domain, its chain provider and social server. Use first when a task about PublicOS names an account, an org or an address. Not for people or addresses outside PublicOS.
 
 ## Run
 
