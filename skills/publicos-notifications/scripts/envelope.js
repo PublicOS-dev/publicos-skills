@@ -59,7 +59,7 @@ async function sendEnvelope(method, server, path, action, data) {
       req.on('error', reject); req.end(payload);
     }));
   } else {
-    const res = await fetch(server + path, { method, headers: { 'content-type': 'application/json', 'user-agent': UA }, body: payload });
+    const res = await require('./chain.js').fetchSame(server + path, { method, headers: { 'content-type': 'application/json', 'user-agent': UA }, body: payload });
     status = res.status; text = await res.text();
   }
   let body = text; try { body = JSON.parse(text); } catch {}
@@ -78,7 +78,7 @@ async function uploadMedia(server, account, bytes, filename, mime) {
   for (const k of ['timestamp', 'action', 'session', 'nonce', 'target', 'signature']) fd.append(k, String(env[k]));
   fd.append('data', JSON.stringify(env.data));
   fd.append('file', new Blob([bytes], { type: mime }), filename);
-  const res = await fetch(server + route, { method: 'POST', headers: { 'user-agent': UA }, body: fd });
+  const res = await require('./chain.js').fetchSame(server + route, { method: 'POST', headers: { 'user-agent': UA }, body: fd });
   const text = await res.text(); let body = text; try { body = JSON.parse(text); } catch {}
   return { status: res.status, body };
 }

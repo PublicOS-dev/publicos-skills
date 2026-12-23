@@ -316,8 +316,9 @@ async function assertPublic(url) {
   let ips; try { ips = await require('node:dns').promises.lookup(host, { all: true }); } catch { return; }   // no such name: the request itself says so
   if (ips.some(i => isInside(i.address))) throw new Error(`not opened: ${u.host} is an address inside a private network, not a public server (your own server? set PUBLICOS_ALLOW_LOCAL=1)`);
 }
-/** fetch, following a redirect only within the same host (http to https included); any other 3xx is returned as it is. */
-async function fetchSame(url, opts = {}) {
+/** fetch, following a redirect only within the same host (http to https included); any other 3xx is returned as it is.
+ *  `anyHost` follows it to any public server: only for a file whose address you were given (a picture behind a short link). */
+async function fetchSame(url, opts = {}, anyHost = false) {
   for (let i = 0; ; i++) {
     await assertPublic(url);
     const r = await fetch(url, { ...opts, redirect: 'manual' });
@@ -325,7 +326,7 @@ async function fetchSame(url, opts = {}) {
     if (!to || i === 3) return r;
     const a = new URL(url), b = new URL(to, url);
     const upgrade = a.protocol === 'http:' && b.protocol === 'https:' && a.hostname === b.hostname && !a.port && !b.port;
-    if (b.origin !== a.origin && !upgrade) return r;
+    if (b.origin !== a.origin && !upgrade && !anyHost) return r;
     url = b.href;
   }
 }
