@@ -56,7 +56,7 @@ const send = new ethers.JsonRpcProvider(bspUrl || 'https://rpc.publicos.dev', 44
 const key = new ethers.Wallet(process.env.SESSION_KEY, send);
 const est = await send.estimateGas({ from: key.address, to, data });   // also reverts here, with the reason, if the call would fail
 const tx = await key.sendTransaction({ to, data, type: 0, gasPrice: 0n, gasLimit: est * 13n / 10n });  // estimate + 30 %
-await tx.wait();
+await tx.wait(1, 60000);   // up to a minute; no answer is not a failure: look the hash up before you send again
 ```
 
 ```python

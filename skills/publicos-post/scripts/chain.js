@@ -194,13 +194,22 @@ async function sendTx(to, data, { value = 0n, gasLimit } = {}) {
   const rpc = await bspRpc(acct);
   const w = key(providerFor(rpc));
   const tx = await w.sendTransaction({ to, data, value, type: 0, gasPrice: 0n, gasLimit: gasLimit || gasFor(est), chainId: CHAIN_ID });
-  let receipt;
-  try { receipt = await tx.wait(); } catch (e) {
-    const r = e.receipt;
-    if (r && r.gasUsed * 100n >= r.gasLimit * 98n) throw new Error(`the transaction ${tx.hash} ran out of gas (${r.gasUsed} of ${r.gasLimit}) and changed nothing; try again, or tell the operator`);
-    throw new Error(`the transaction ${tx.hash} reverted on chain and changed nothing (it passed the simulation, so something changed in between; check and retry once)`);
-  }
+  const receipt = await confirmTx(tx);
   return { hash: tx.hash, receipt, rpc };
+}
+
+/** Wait for a sent transaction, up to a minute. Three answers: the receipt; an error that says it reverted; or an
+ *  error that says NOBODY KNOWS YET. The last one is not a failure: the transaction may still go through, so sending
+ *  it again could do the thing twice (pay twice). `other` is a second node to ask when the first gives no answer. */
+async function confirmTx(tx, { timeoutMs = 60000, other = pub } = {}) {
+  let receipt = null;
+  try { receipt = await tx.wait(1, timeoutMs); } catch (e) { receipt = e.receipt || null; }
+  if (!receipt) { try { receipt = await other.getTransactionReceipt(tx.hash); } catch {} }
+  if (!receipt) throw new Error(`the transaction ${tx.hash} was sent and is NOT CONFIRMED YET. It may still go through: do not send it again. Look it up by its hash first (eth_getTransactionReceipt): a receipt with status 1 means it is done, status 0 means it changed nothing`);
+  if (receipt.status === 1) return receipt;
+  // the receipt has no gas limit of its own; the transaction we sent does
+  if (receipt.gasUsed * 100n >= tx.gasLimit * 98n) throw new Error(`the transaction ${tx.hash} ran out of gas (${receipt.gasUsed} of ${tx.gasLimit}) and changed nothing; try again, or tell the operator`);
+  throw new Error(`the transaction ${tx.hash} reverted on chain and changed nothing (it passed the simulation, so something changed in between; check and retry once)`);
 }
 
 // ---- read helpers (no key needed) -------------------------------------------------------------------
@@ -294,5 +303,5 @@ function emit(obj, text) {
 }
 const fail = (e) => { if (process.env.PUBLICOS_DEBUG) console.error(e); console.error("ERR", e.shortMessage || e.message || String(e)); process.exit(1); };
 
-module.exports = { ethers, CHAIN_ID, RPC, UA, pub, providerFor, contractAddress, key, account, bspRpc, sspUrl, whyRejected, sendTx,
+module.exports = { ethers, CHAIN_ID, RPC, UA, pub, providerFor, contractAddress, key, account, bspRpc, sspUrl, whyRejected, sendTx, confirmTx,
   contract, nameOf, resolveAccount, records, logs, getJson, positional, arg, flag, emit, fail, channelTabKey, channelTabRecord, recordEnvelope };
