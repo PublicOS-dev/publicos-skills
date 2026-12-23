@@ -40,7 +40,8 @@ const channelsOf = async (account) => (await records(account)).filter(r => !r.ex
     const fresh = [], notes = [];
     for (const [url, label] of targets) {
       const st = s.seen[url] || {};
-      const r = await fetchSame(`${url}/feed?limit=20`, { headers: { 'user-agent': UA, ...(st.etag ? { 'if-none-match': st.etag } : {}) } });
+      const r = await fetchSame(`${url}/feed?limit=20`, { headers: { 'user-agent': UA, ...(st.etag ? { 'if-none-match': st.etag } : {}) } }).catch(e => { notes.push(`${label}: ${e.message}`); return null; });   // one bad address must not stop the rest
+      if (!r) continue;
       if (r.status === 304) continue;
       if (r.status !== 200) { notes.push(`${label}: HTTP ${r.status}${r.status === 401 ? ' (private or paid: read it with feed.js, signed)' : ''}`); continue; }
       const doc = await r.json(); const items = doc.items || [];

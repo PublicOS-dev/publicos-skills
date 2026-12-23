@@ -76,6 +76,11 @@ async function editable(item, me, target, id) {
   if (so.author.toLowerCase() !== me.toLowerCase()) refuse(`its author is ${so.author}, not you`);
   const path = (u) => String(u).replace(/^https?:\/\/[^/]+/i, '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
   if (path(so.target_url) !== path(target)) refuse('it was signed for another channel');
+  // Same channel, same post, another server: true after the channel moved to a new server, and also what a server would
+  // answer to get an old copy signed again here. Only you know which, so it takes a word from you.
+  const host = (u) => { const m = /^https?:\/\/([^/]+)/i.exec(String(u || '')); return m ? m[1].toLowerCase() : ''; };
+  const signedOn = host(so.url) || host(so.target_url);
+  if (signedOn && signedOn !== host(target) && !flag('moved')) refuse(`you signed it on ${signedOn}, and the channel is now on ${host(target)}; if your channel moved there, run the edit again with --moved`);
   if (so.url && path(so.url) !== path(`${target}/${id}`)) refuse('it is another post');
   if (!so.url && String(item.id) !== String(id)) refuse('it is another post');
   const content = { author: me.toLowerCase(), type: 'post' };

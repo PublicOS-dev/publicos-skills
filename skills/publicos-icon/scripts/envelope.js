@@ -35,6 +35,7 @@ async function signObject(obj) {
 
 /** Build and send one signed envelope. `data` is the action's payload; the envelope is signed by the session key. */
 async function sendEnvelope(method, server, path, action, data) {
+  await require('./chain.js').assertPublic(server);   // the server's address may come from a record anyone can write
   const key = wallet();
   const env = {
     action,

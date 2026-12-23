@@ -292,9 +292,34 @@ async function logs(address, topics, fromBlock = 0, toBlock) {
 function sameServer(link, from) {
   try { const u = new URL(link, from); return link && u.origin === new URL(from).origin ? u.href : null; } catch { return null; }
 }
+// A channel's or a server's address can also come from a record that anyone may write. These scripts talk to public
+// servers, so an address inside a private network (this machine, the home or office network, a cloud's metadata
+// service) is refused. Working against a server of your own: PUBLICOS_SSP=<its url>, or PUBLICOS_ALLOW_LOCAL=1.
+const INSIDE = new (require('node:net').BlockList)();
+for (const [a, n] of [[[0, 0, 0, 0], 8], [[10, 0, 0, 0], 8], [[100, 64, 0, 0], 10], [[127, 0, 0, 0], 8], [[169, 254, 0, 0], 16], [[172, 16, 0, 0], 12],
+  [[192, 0, 0, 0], 24], [[192, 168, 0, 0], 16], [[198, 18, 0, 0], 15], [[224, 0, 0, 0], 4], [[240, 0, 0, 0], 4]]) INSIDE.addSubnet(a.join('.'), n, 'ipv4');
+for (const [a, n] of [['::', 127], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]]) INSIDE.addSubnet(a, n, 'ipv6');
+function isInside(ip) {
+  if (!ip.includes(':')) return INSIDE.check(ip, 'ipv4');
+  const h = new URL(`http://[${ip.split('%')[0]}]`).hostname.slice(1, -1);          // one spelling for every IPv6 address
+  const v4 = h.match(/^(?:::ffff:|64:ff9b::)([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);      // an IPv4 address inside an IPv6 one
+  if (v4) { const n = parseInt(v4[1], 16) * 65536 + parseInt(v4[2], 16); return INSIDE.check([n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255].join('.'), 'ipv4'); }
+  return INSIDE.check(h, 'ipv6');
+}
+/** Throws when the address is not http(s) or leads inside a private network. Call it before opening an address you did not write. */
+async function assertPublic(url) {
+  const u = new URL(url);
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error(`not opened: ${u.protocol} is not a web address`);
+  if (process.env.PUBLICOS_ALLOW_LOCAL) return;
+  if (process.env.PUBLICOS_SSP && sameServer(url, process.env.PUBLICOS_SSP)) return;
+  const host = u.hostname.replace(/^\[|\]$/g, '');
+  let ips; try { ips = await require('node:dns').promises.lookup(host, { all: true }); } catch { return; }   // no such name: the request itself says so
+  if (ips.some(i => isInside(i.address))) throw new Error(`not opened: ${u.host} is an address inside a private network, not a public server (your own server? set PUBLICOS_ALLOW_LOCAL=1)`);
+}
 /** fetch, following a redirect only within the same host (http to https included); any other 3xx is returned as it is. */
 async function fetchSame(url, opts = {}) {
   for (let i = 0; ; i++) {
+    await assertPublic(url);
     const r = await fetch(url, { ...opts, redirect: 'manual' });
     const to = r.status >= 301 && r.status <= 308 && r.status !== 304 && r.headers.get('location');
     if (!to || i === 3) return r;
@@ -324,4 +349,4 @@ function emit(obj, text) {
 const fail = (e) => { if (process.env.PUBLICOS_DEBUG) console.error(e); console.error("ERR", e.shortMessage || e.message || String(e)); process.exit(1); };
 
 module.exports = { ethers, CHAIN_ID, RPC, UA, pub, providerFor, contractAddress, key, account, bspRpc, sspUrl, whyRejected, sendTx, confirmTx,
-  contract, nameOf, resolveAccount, records, logs, getJson, sameServer, fetchSame, positional, arg, flag, emit, fail, channelTabKey, channelTabRecord, recordEnvelope };
+  contract, nameOf, resolveAccount, records, logs, getJson, sameServer, fetchSame, assertPublic, positional, arg, flag, emit, fail, channelTabKey, channelTabRecord, recordEnvelope };

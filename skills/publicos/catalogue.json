@@ -249,7 +249,7 @@
         "node scripts/post.js <channel slug> --title=\"<title>\" --text=\"<text>\" [options]   (the same post, by name; use one form, not both)",
         "node scripts/post.js <channel slug> \"\" \"<text>\" --quote=<post url> | --reply-to=<post url>",
         "node scripts/post.js <channel slug> --repost=<post url>",
-        "node scripts/post.js <channel slug> --edit=<post id> [--title=\"…\"] [--text=\"…\"]",
+        "node scripts/post.js <channel slug> --edit=<post id> [--title=\"…\"] [--text=\"…\"] [--moved: only when your channel changed server since you signed the post]",
         "node scripts/post.js <channel slug> --delete=<post id>",
         "   someone else's channel (you, or an org you are a member of, must be on its posters list): write <owner>/<slug> or the channel URL in place of the slug, or add --owner=<name>; a plain slug is always YOUR channel",
         "   write a mention as @[name]",
