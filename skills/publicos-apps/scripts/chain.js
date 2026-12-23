@@ -285,8 +285,28 @@ async function logs(address, topics, fromBlock = 0, toBlock) {
 }
 
 /** A plain GET of JSON with our User-Agent. Returns { status, body, headers }. */
+// A server's answer carries addresses (the next page, the comments, the counts) and may redirect. Those are the server's
+// words: followed blindly, a hostile server could make this machine open an address of its choosing, one inside its own
+// network for example. So a link or a redirect is followed only when it stays on the server that gave it.
+/** The link, when it is on the same server as `from`; null otherwise (or when there is none). */
+function sameServer(link, from) {
+  try { const u = new URL(link, from); return link && u.origin === new URL(from).origin ? u.href : null; } catch { return null; }
+}
+/** fetch, following a redirect only within the same host (http to https included); any other 3xx is returned as it is. */
+async function fetchSame(url, opts = {}) {
+  for (let i = 0; ; i++) {
+    const r = await fetch(url, { ...opts, redirect: 'manual' });
+    const to = r.status >= 301 && r.status <= 308 && r.status !== 304 && r.headers.get('location');
+    if (!to || i === 3) return r;
+    const a = new URL(url), b = new URL(to, url);
+    const upgrade = a.protocol === 'http:' && b.protocol === 'https:' && a.hostname === b.hostname && !a.port && !b.port;
+    if (b.origin !== a.origin && !upgrade) return r;
+    url = b.href;
+  }
+}
+
 async function getJson(url, headers = {}) {
-  const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json', ...headers } });
+  const r = await fetchSame(url, { headers: { 'user-agent': UA, accept: 'application/json', ...headers } });
   const text = await r.text(); let body = text; try { body = JSON.parse(text); } catch {}
   return { status: r.status, body, headers: r.headers };
 }
@@ -304,4 +324,4 @@ function emit(obj, text) {
 const fail = (e) => { if (process.env.PUBLICOS_DEBUG) console.error(e); console.error("ERR", e.shortMessage || e.message || String(e)); process.exit(1); };
 
 module.exports = { ethers, CHAIN_ID, RPC, UA, pub, providerFor, contractAddress, key, account, bspRpc, sspUrl, whyRejected, sendTx, confirmTx,
-  contract, nameOf, resolveAccount, records, logs, getJson, positional, arg, flag, emit, fail, channelTabKey, channelTabRecord, recordEnvelope };
+  contract, nameOf, resolveAccount, records, logs, getJson, sameServer, fetchSame, positional, arg, flag, emit, fail, channelTabKey, channelTabRecord, recordEnvelope };
