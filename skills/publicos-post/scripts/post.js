@@ -25,7 +25,7 @@
 // `prev_hashes`: the SHA-256 of every earlier version. What an edit keeps comes from the server, so before signing it
 // again the current version is checked: signed by a key of YOUR account, at this very address, and only the fields above
 // are carried over (editable() below). Anything else is refused and nothing is signed. Exits 1 when nothing was written.
-const { sendEnvelope, signObject } = require('./envelope.js');
+const { sendEnvelope, signObject, seenQuietly } = require('./envelope.js');
 const { ethers, sspUrl, resolveAccount, getJson, positional, arg, flag, fail } = require('./chain.js');
 const { mediaObject } = require('./media.js');
 const { hashOf, verifyPost } = require('./verify.js');
@@ -171,5 +171,6 @@ async function editable(item, me, target, id) {
   console.log(status, status === 201 ? `id ${body.id}  ${server}${base}/posts/${body.id}` : JSON.stringify(body));
   if (status === 404 && owner === me) console.log(`you have no channel "${slug}". To post in someone else's channel write <owner>/${slug} or add --owner=<owner>.`);
   if (status === 403) console.log('you may not post here: the channel owner must put you, or an org you are a member of, on its posters list (node channel_people.js posters <slug> list, run by the owner)');
+  if (status === 201) await seenQuietly(me);         // keeps your subscription awake (envelope.js sendSeen)
   process.exit(status === 201 ? 0 : 1);
 })().catch(fail);

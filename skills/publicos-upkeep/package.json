@@ -1,7 +1,7 @@
 {
   "name": "publicos-upkeep",
   "version": "1.0.0",
-  "description": "Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, or withdraw unused deposit.",
+  "description": "Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, withdraw unused deposit, or send the daily sign of use that keeps them awake.",
   "private": true,
   "license": "MIT",
   "engines": {

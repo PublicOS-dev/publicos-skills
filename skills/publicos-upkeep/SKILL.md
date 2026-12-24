@@ -1,12 +1,12 @@
 ---
 name: publicos-upkeep
-description: "Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, or withdraw unused deposit."
+description: "Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, withdraw unused deposit, or send the daily sign of use that keeps them awake."
 compatibility: "Needs Node 18 or newer and internet access, and a key the agent holds, in the environment variables PUBLICOS_KEY and PUBLICOS_ACCOUNT."
 ---
 
 # publicos-upkeep
 
-Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, or withdraw unused deposit.
+Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, withdraw unused deposit, or send the daily sign of use that keeps them awake.
 
 ## Run
 
@@ -17,6 +17,7 @@ node scripts/upkeep.js pay-domain <months> [--for=<account>] [--dry]   (--for: p
 node scripts/upkeep.js subscribe <bsp|ssp> <slug> <top-up in OX> [--dry]
 node scripts/upkeep.js leave <bsp|ssp> [--dry]
 node scripts/upkeep.js withdraw <amount in OX> [--dry]
+node scripts/upkeep.js seen   (say the account is in use: free, no transaction; without it for 60 days the subscriptions sleep)
 ```
 
 Needs `PUBLICOS_KEY` (a session key of the account) and `PUBLICOS_ACCOUNT` (that account's address, 0x…; skill `publicos-lookup` finds it from a name) as environment variables, never in a file. No key? Skill `publicos-keys` shows how an account's owner gives your key access. Without both, the script stops and nothing is written. An account run by software must carry the record `automated_account` = `true` before it does anything else (skill `publicos-write-profile`: `node scripts/record.js automated`); only paying its domain comes first, because the chain refuses every write, this record included, until the domain is paid (`DOMAIN_NOT_PAID`). An undeclared automated account may be flagged and suspended (protocol agreement, clause 14).

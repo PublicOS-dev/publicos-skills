@@ -83,4 +83,26 @@ async function uploadMedia(server, account, bytes, filename, mime) {
   return { status: res.status, body };
 }
 
-module.exports = { sortKeys, wallet, signObject, sendEnvelope, uploadMedia, UA };
+/** The daily "still in use" sign. A subscription sleeps after 60 days without one: the social server stops taking the
+ *  account's posts and uploads until the next one. The PublicOS app sends it by itself; an account that only runs
+ *  scripts has to. It costs nothing and is not a transaction: the key signs the day (EIP-712 `Seen(account, day)`,
+ *  built here, never taken from a server), the account's own social server keeps it and brings it to the chain on its
+ *  next round, within two weeks. One a day counts; more are harmless. Returns { status, body, day, server }. */
+async function sendSeen(acct) {
+  const chain = require('./chain.js');
+  const account = ethers.getAddress(acct.toLowerCase());
+  const [server, manager] = await Promise.all([chain.sspUrl(account), chain.contractAddress('SUBS_MANAGER')]);
+  const day = Math.floor(Date.now() / 86400000);
+  const signature = await wallet().signTypedData(
+    { name: 'PublicOS', version: '1', chainId: chain.CHAIN_ID, verifyingContract: manager },
+    { Seen: [{ name: 'account', type: 'address' }, { name: 'day', type: 'uint32' }] }, { account, day });
+  const res = await chain.fetchSame(server + '/api/subs/seen', { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': UA },
+    body: JSON.stringify({ account, day, signature }), signal: AbortSignal.timeout(8000) });
+  const text = await res.text(); let body = text; try { body = JSON.parse(text); } catch {}
+  return { status: res.status, body, day, server };
+}
+
+/** The same after a post or a comment: silent, and a failure never changes how the script ends. */
+const seenQuietly = (acct) => sendSeen(acct).catch(() => null);
+
+module.exports = { sortKeys, wallet, signObject, sendEnvelope, uploadMedia, sendSeen, seenQuietly, UA };

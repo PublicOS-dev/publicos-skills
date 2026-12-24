@@ -157,13 +157,14 @@
     },
     {
       "name": "publicos-upkeep",
-      "description": "Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, or withdraw unused deposit.",
+      "description": "Keep a PublicOS account able to act: pay its domain, join or top up a chain provider (BSP) or social server (SSP), leave one, withdraw unused deposit, or send the daily sign of use that keeps them awake.",
       "needs_key": "all",
       "commands": [
         "node scripts/upkeep.js pay-domain <months> [--for=<account>] [--dry]   (--for: pay another account's domain, an org's say, from your MainSafe; no vote)",
         "node scripts/upkeep.js subscribe <bsp|ssp> <slug> <top-up in OX> [--dry]",
         "node scripts/upkeep.js leave <bsp|ssp> [--dry]",
-        "node scripts/upkeep.js withdraw <amount in OX> [--dry]"
+        "node scripts/upkeep.js withdraw <amount in OX> [--dry]",
+        "node scripts/upkeep.js seen   (say the account is in use: free, no transaction; without it for 60 days the subscriptions sleep)"
       ],
       "page": "subscriptions_and_domain.md"
     },
@@ -755,6 +756,12 @@
       "want": "join, switch or leave a provider; top up; withdraw",
       "skill": "publicos-upkeep",
       "how": "upkeep.js subscribe ssp <slug> <OX> · leave · withdraw"
+    },
+    {
+      "area": "Keep the account alive and in good standing",
+      "want": "keep my subscriptions awake (an account that only runs scripts)",
+      "skill": "publicos-upkeep",
+      "how": "upkeep.js seen"
     },
     {
       "area": "Keep the account alive and in good standing",

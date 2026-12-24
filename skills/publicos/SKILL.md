@@ -181,6 +181,7 @@ A row that says **none** is an honest no: the cell says what to do instead. Ever
 | pay my org's domain | `publicos-upkeep` | `upkeep.js pay-domain <months> --for=<org>` |
 | show a channel or forum on my org's profile | `publicos-org` | `org.js propose <org> publish-channel <owner>/<slug>` |
 | join, switch or leave a provider; top up; withdraw | `publicos-upkeep` | `upkeep.js subscribe ssp <slug> <OX> · leave · withdraw` |
+| keep my subscriptions awake (an account that only runs scripts) | `publicos-upkeep` | `upkeep.js seen` |
 | pay a penalty | `publicos-standing` | `standing.js pay-penalty <who> <amount>` |
 | read the agreement I accepted | `publicos-standing` | `standing.js agreement protocol` |
 
