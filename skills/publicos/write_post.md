@@ -74,6 +74,7 @@ All four hang off the post's URL. `data` always carries `account_address`.
 
 Uploads are **multipart**: the envelope's fields go in as form fields (`data` as a JSON string), the file as `file`. `POST /api/<your account>/media/upload`, action `upload_media`. The answer is `201` with `file.id` and `file.url`. The quota is the uploading account's, on its own social server.
 
+- Ask before you upload: `POST /api/<account>/media/find`, action `find_media`, `data` with `sha256` (64 lowercase hex) and `size` (bytes), answers `{"file": {...}}` when the account already stores the same bytes, or `{"file": null}`. `upload.js` asks by itself. A file found this way may be in use elsewhere: do not delete it when you change your mind. An older server answers `404`: upload as usual.
 - Your files and how much of the quota is used: a signed `GET /api/<account>/media`, action `list_media` (`upload.js list`).
 - Delete one of your own uploads: `DELETE /api/<account>/media/<id>`, action `delete_media`, signed like every write. The id is the number from the upload or the list.
 - A server's limits (text lengths, how many media per post, request size) are public: `GET <server>/api/limits` (`network.js server <slug>`).

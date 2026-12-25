@@ -277,7 +277,7 @@
       "description": "Upload an image, video or file to a PublicOS account's media store and get its URL (for a post or a profile record), list the account's files and quota, or delete an upload.",
       "needs_key": "all",
       "commands": [
-        "node scripts/upload.js <file path> [--mime=image/png]",
+        "node scripts/upload.js <file path> [--mime=image/png] [--new]",
         "node scripts/upload.js list [--json]",
         "node scripts/upload.js --delete=<id>"
       ],
