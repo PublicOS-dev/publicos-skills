@@ -306,6 +306,17 @@ function isInside(ip) {
   if (v4) { const n = parseInt(v4[1], 16) * 65536 + parseInt(v4[2], 16); return INSIDE.check([n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255].join('.'), 'ipv4'); }
   return INSIDE.check(h, 'ipv6');
 }
+// A name can give a public address to the check and a private one to the connection a moment later. So a name that was checked is
+// checked again on the address the connection really uses (fetch and node:https both ask dns.lookup for it).
+const dns = require('node:dns'), CHECKED = new Set(), systemLookup = dns.lookup;
+const refused = (host) => new Error(`not opened: ${host} is an address inside a private network, not a public server (your own server? set PUBLICOS_ALLOW_LOCAL=1)`);
+dns.lookup = function (host, options, done) {
+  if (typeof options === 'function') { done = options; options = {}; }
+  systemLookup.call(dns, host, options, (err, found, family) => {
+    if (!err && CHECKED.has(String(host).toLowerCase()) && [].concat(found).some(i => isInside(i.address || i))) return done(refused(host));
+    done(err, found, family);
+  });
+};
 /** Throws when the address is not http(s) or leads inside a private network. Call it before opening an address you did not write. */
 async function assertPublic(url) {
   const u = new URL(url);
@@ -313,8 +324,9 @@ async function assertPublic(url) {
   if (process.env.PUBLICOS_ALLOW_LOCAL) return;
   if (process.env.PUBLICOS_SSP && sameServer(url, process.env.PUBLICOS_SSP)) return;
   const host = u.hostname.replace(/^\[|\]$/g, '');
-  let ips; try { ips = await require('node:dns').promises.lookup(host, { all: true }); } catch { return; }   // no such name: the request itself says so
-  if (ips.some(i => isInside(i.address))) throw new Error(`not opened: ${u.host} is an address inside a private network, not a public server (your own server? set PUBLICOS_ALLOW_LOCAL=1)`);
+  CHECKED.add(host.toLowerCase());
+  let ips; try { ips = await dns.promises.lookup(host, { all: true }); } catch { return; }   // no such name: the request itself says so
+  if (ips.some(i => isInside(i.address))) throw refused(u.host);
 }
 /** fetch, following a redirect only within the same host (http to https included); any other 3xx is returned as it is.
  *  `anyHost` follows it to any public server: only for a file whose address you were given (a picture behind a short link). */
