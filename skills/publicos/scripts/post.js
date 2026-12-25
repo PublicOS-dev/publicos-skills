@@ -68,6 +68,9 @@ async function pointer(url) { // {url, hash}: the post as its server states it, 
 // The content of my post as I signed it, ready to change and sign again. An edit signs the WHOLE post, and the part you
 // do not change is read from the server: without these checks a server could answer with other words and get them signed.
 const KEPT = ['date_published', 'title', 'text', 'summary', 'link', 'hero_media', 'support_media', 'audio', 'quote', 'in_reply_to', 'sensitive', 'prev_hashes'];
+// The settings outside the signature. The server resets each one an edit leaves out (closed comments would open again), so
+// an edit sends back what the post has now. Language and tags stay by themselves.
+const SETTINGS = ['media_post', 'comments', 'reactions', 'quote_policy', 'repost_policy', 'reply_policy', 'comment_identity', 'reaction_identity', 'collaborators'];
 async function editable(item, me, target, id) {
   const refuse = (why) => { throw new Error(`the server's copy of this post did not pass the check (${why}); nothing was signed or sent`); };
   const v = await verifyPost(item);
@@ -134,6 +137,8 @@ async function editable(item, me, target, id) {
     const signed = await signObject(content);
     const { type, target_url, url: _own, prev_hashes, ...fields } = content;
     const data = { ...fields, account_address: me, ...signed, ...(arg('language') ? { language: arg('language') } : {}) };
+    for (const k of SETTINGS) if (cur.body[k] !== undefined) data[k] = cur.body[k];
+    for (const k of ['comments', 'reactions']) if (['open', 'closed'].includes(arg(k))) data[k] = arg(k);
     const { status, body } = await sendEnvelope('PUT', server, `${base}/posts/${arg('edit')}`, 'update_post', data);
     console.log(status, status === 200 ? `edited ${url}` : JSON.stringify(body));
     process.exit(status === 200 ? 0 : 1);
