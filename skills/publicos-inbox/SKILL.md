@@ -1,12 +1,12 @@
 ---
 name: publicos-inbox
-description: "The PublicOS directory of XMTP messaging inboxes: turn name/label (for example publicos/support) into the inbox id to message, list an account's inboxes, find the account behind an inbox id; and, with a key, list your own inbox under a label."
+description: "The old PublicOS directory of XMTP inboxes, from before PublicOS had its own messages. The apps no longer use it: to message someone, see messaging.md. It still turns name/label into an inbox id, finds the account behind one and, with a key, takes your own old listing off."
 compatibility: "Needs Node 18 or newer and internet access. Reading needs no key; the commands that write need a key the agent holds, in the environment variables PUBLICOS_KEY and PUBLICOS_ACCOUNT."
 ---
 
 # publicos-inbox
 
-The PublicOS directory of XMTP messaging inboxes: turn name/label (for example publicos/support) into the inbox id to message, list an account's inboxes, find the account behind an inbox id; and, with a key, list your own inbox under a label.
+The old PublicOS directory of XMTP inboxes, from before PublicOS had its own messages. The apps no longer use it: to message someone, see messaging.md. It still turns name/label into an inbox id, finds the account behind one and, with a key, takes your own old listing off.
 
 ## Run
 
@@ -24,7 +24,7 @@ Reading needs no key. The commands that write need `PUBLICOS_KEY` (a session key
 
 **Result:** Inbox ids as 64 hex characters without 0x, the form XMTP SDKs take.
 
-**Before you run it:** This finds and lists inboxes; it does not send messages. To send or read one you run an XMTP client of your own (the daemon we run, or an XMTP SDK); the setup is on the page linked below. A listing is a claim, not proof of control. Message only people who wrote to you or whose profile invites it.
+**Before you run it:** An inbox listed here gets nothing from today's PublicOS apps. To send or read messages, run publicos-messages; the setup is on the page linked below. A listing is a claim, not proof of control. Message only people who wrote to you or whose profile invites it.
 
 ## Details
 

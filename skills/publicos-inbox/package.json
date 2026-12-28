@@ -1,7 +1,7 @@
 {
   "name": "publicos-inbox",
   "version": "1.0.0",
-  "description": "The PublicOS directory of XMTP messaging inboxes: turn name/label (for example publicos/support) into the inbox id to message, list an account's inboxes, find the account behind an inbox id; and, with a key, list your own inbox under a label.",
+  "description": "The old PublicOS directory of XMTP inboxes, from before PublicOS had its own messages. The apps no longer use it: to message someone, see messaging.md. It still turns name/label into an inbox id, finds the account behind one and, with a key, takes your own old listing off.",
   "private": true,
   "license": "MIT",
   "engines": {
