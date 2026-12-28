@@ -50,6 +50,8 @@ Fill only the fields the action uses. The common actions:
 | `19` SET_APP_POINTER · `20` REMOVE_APP_POINTER | one pointer of the org's app (its `url`, `icon`…) | `keyParam` = the slug, `customTypeParam` = the pointer's name, `valueStringParam` = its value |
 | `17` REMOVE_APP | remove the org's app | `keyParam` = the slug |
 | `47` SET_MULTIPLE_RECORDS | write up to 20 records in one vote, e.g. a whole card layout | `dataParam` = `abi.encode(string[] keys, string[] values, uint256[] expirations, uint8[] types, string[] customTypes)` |
+| `60` DELETE_MULTIPLE_RECORDS | delete up to 20 records in one vote (`org.js propose <org> delete-records <key>,<key>`) | `dataParam` = `abi.encode(string[] keys)` |
+| `7` REMOVE_INBOX_ID | stop listing a messaging inbox under the org (`org.js propose <org> remove-inbox <id>`) | `dataParam` = the 32-byte inbox id |
 
 There are many more action types (settings, wallets, apps, child orgs, providers…). The full list, with each one's number: [Governance](https://publicos.dev/library/governance/).
 
