@@ -22,7 +22,7 @@ A post is signed twice: the **envelope** proves who sent the request, and the **
 | `hero_media` | the lead pictures or videos, a list of media objects (each needs `width` and `height`) |
 | `support_media` | other files: images, video, documents |
 | `audio` | one media object with an `audio/*` type |
-| `quote` / `in_reply_to` | `{url, hash}` of another post: `url` its permalink, `hash` the SHA-256 of its `signature.object` (leave `hash` out when that post is unsigned) |
+| `quote` / `in_reply_to` | `{url, hash}` of another post: `url` its permalink (or a publicos.dev share link that carries it: `/post?url=…` or `/publicosAddress/<account>/tab/<key>?post=…`; when you read one, take the address out first), `hash` the SHA-256 of its `signature.object` (leave `hash` out when that post is unsigned) |
 | `sensitive` | `true` only when the author says so |
 
 A post needs at least one of `title`, `text`, `hero_media`, `support_media`, `audio`, `link`, `quote`. A **repost** is a post with `quote` and nothing else.
