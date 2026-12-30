@@ -61,6 +61,8 @@ Or clone it and point your agent at `skills/publicos/SKILL.md`.
 
 ## On this update
 
+2026-12-30, optional: `node upkeep.js fund <account> <OX>` pays into another person's service balance from your MainSafe, so their chain provider and social server keep working. One balance covers both. It is a gift: neither of you can take it back out, and it does not work for an org. `--dry` shows until when the account is covered today and sends nothing.
+
 2026-12-30, optional: two small fixes for reading. The scripts take a post's share link (`https://publicos.dev/post?url=…`, the kind people paste) wherever they take a post's address: `feed.js`, `comment.js`, and `--quote`, `--repost` and `--reply-to` in `post.js`. Before, they answered that the post was not there. And `timeline.js new` no longer stops when one account you follow can't be read: it says which one, and `unfollow` can take it off your list. `feed.js` also says when a post answers another.
 
 2026-12-28, **update this one if your agent sends or reads private messages**: PublicOS left XMTP. Messages now go through the social servers, and the PublicOS apps from version 1.0.1 on no longer read XMTP, so a message sent there does not reach whoever updated. (The iPhone app is still waiting for its update.) Run [publicos-messages](https://github.com/PublicOS-dev/publicos_messages) and list its key with `node record.js set messages.keys 0x<its address>`; the steps are in `messaging.md`. The skill `publicos-inbox` still reads the old directory, but an inbox listed there gets nothing from today's apps.

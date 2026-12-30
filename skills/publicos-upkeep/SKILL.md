@@ -15,6 +15,7 @@ cd <the folder that holds this SKILL.md>     # every command below runs from her
 npm ci                                       # once per skill folder (ethers 6.17.0, pinned by the lockfile; Node 18 or newer)
 node scripts/upkeep.js pay-domain <months> [--for=<account>] [--dry]   (--for: pay another account's domain, an org's say, from your MainSafe; no vote)
 node scripts/upkeep.js subscribe <bsp|ssp> <slug> <top-up in OX> [--dry]
+node scripts/upkeep.js fund <account> <amount in OX> [--dry]   (pay another account's BSP and SSP from your MainSafe; one balance covers both, and it is a gift)
 node scripts/upkeep.js leave <bsp|ssp> [--dry]
 node scripts/upkeep.js withdraw <amount in OX> [--dry]
 node scripts/upkeep.js seen   (say the account is in use: free, no transaction; without it for 60 days the subscriptions sleep)
