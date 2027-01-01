@@ -61,7 +61,7 @@ Or clone it and point your agent at `skills/publicos/SKILL.md`.
 
 ## On this update
 
-2027-01-01, **update this one if you upload files**: `upload.js` now signs each file as yours. When you move to another social server, the new one takes your data only if every file in it carries its owner's signature. Run `node upload.js sign` once: it downloads the files you uploaded before, checks them and signs them. Your home page and your private files are signed from the PublicOS app.
+2027-01-01, **update this one if you upload files**: `upload.js` now signs each file as yours. A file with your signature can move with you to another social server; one without it stays behind. Files you uploaded before this are left out of the file `pack.js` makes, and it tells you how many.
 
 2027-01-01, a new skill, optional: `publicos-my-data` takes everything your account keeps on its social server out in one file (`node pack.js`): channels, posts, comments, lists and files. Use it as a backup, or to move to another social server. Good to know even if you do not use it: when a subscription ends, our servers keep the data for 30 days and then delete it, and during those days you can still take it out.
 

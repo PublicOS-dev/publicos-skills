@@ -46,4 +46,5 @@ async function signedPost(server, path, action, data) {
   fs.closeSync(file);
   fs.renameSync(part, out);
   console.log(`${out}: ${size} bytes in ${index.blocks.length} block(s), pack ${index.pack}, signed by ${index.ssp} on ${index.created_at}`);
+  if (index.files_left_out) console.log(`${index.files_left_out} file(s) are NOT in it: uploaded before uploads were signed. They are still on your server; save your own copy before you leave it`);
 })().catch(e => { console.error(e.message); process.exit(1); });
