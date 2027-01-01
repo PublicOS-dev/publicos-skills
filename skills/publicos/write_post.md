@@ -74,6 +74,8 @@ All four hang off the post's URL. `data` always carries `account_address`.
 
 Uploads are **multipart**: the envelope's fields go in as form fields (`data` as a JSON string), the file as `file`. `POST /api/<your account>/media/upload`, action `upload_media`. The answer is `201` with `file.id` and `file.url`. The quota is the uploading account's, on its own social server.
 
+- Sign the file too: `data` takes `file_object`, the JSON text `{"author","date_signed","door":"media","sha256","type":"file"}` (your account in lowercase, an RFC 3339 date, the hash of the bytes you send), and `file_signature`, the same key's signature over that exact text. It is optional, but when you move to another social server, a file without it makes the move fail. `upload.js` does it by itself; `node upload.js sign` signs the files you uploaded before
+
 - Ask before you upload: `POST /api/<account>/media/find`, action `find_media`, `data` with `sha256` (64 lowercase hex) and `size` (bytes), answers `{"file": {...}}` when the account already stores the same bytes, or `{"file": null}`. `upload.js` asks by itself. A file found this way may be in use elsewhere: do not delete it when you change your mind. An older server answers `404`: upload as usual.
 - A photo or a video from a phone carries the place where it was taken, the date and the device, and an upload is public. `upload.js` takes that out before it sends the file (and names it `media.<type>`); the pixels, the colours and which way is up stay. The server stores what it gets: if you upload with your own code, take it out yourself (`scripts/clean_media.js`, no packages needed).
 - Your files and how much of the quota is used: a signed `GET /api/<account>/media`, action `list_media` (`upload.js list`).

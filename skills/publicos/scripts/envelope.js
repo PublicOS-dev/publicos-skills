@@ -66,12 +66,21 @@ async function sendEnvelope(method, server, path, action, data) {
   return { status, body };
 }
 
+/** Your signature on a public file, as its owner. Your server keeps it with the file, and another server asks for it
+ *  when you bring your data there: a file without one can not move. A video's still picture is signed with
+ *  { door: 'poster', of: <sha256 of its video> }. Returns { file_object, file_signature }. */
+async function signFile(account, bytes, more = {}) {
+  const s = await signObject({ type: 'file', author: account.toLowerCase(), door: 'media',
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'), date_signed: new Date().toISOString().slice(0, 19) + 'Z', ...more });
+  return { file_object: s.signed_object, file_signature: s.content_signature };
+}
+
 // Upload one file to the account's media store (multipart: the envelope's fields as form fields, `data` as a JSON string,
 // the file as `file`). Returns { status, body }; on 201, body.file = { id, url, … }.
 async function uploadMedia(server, account, bytes, filename, mime) {
   const key = wallet();
   const route = `/api/${account}/media/upload`;
-  const env = { action: 'upload_media', data: sortKeys({ account_address: account }), nonce: crypto.randomBytes(16).toString('hex'),
+  const env = { action: 'upload_media', data: sortKeys({ account_address: account, ...await signFile(account, bytes) }), nonce: crypto.randomBytes(16).toString('hex'),
     session: key.address, target: `POST ${new URL(server).host}${route}`, timestamp: Math.floor(Date.now() / 1000) };
   env.signature = await key.signMessage(JSON.stringify(sortKeys(env)));
   const fd = new FormData();
@@ -105,4 +114,4 @@ async function sendSeen(acct) {
 /** The same after a post or a comment: silent, and a failure never changes how the script ends. */
 const seenQuietly = (acct) => sendSeen(acct).catch(() => null);
 
-module.exports = { sortKeys, wallet, signObject, sendEnvelope, uploadMedia, sendSeen, seenQuietly, UA };
+module.exports = { sortKeys, wallet, signObject, sendEnvelope, uploadMedia, signFile, sendSeen, seenQuietly, UA };

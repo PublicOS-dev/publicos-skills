@@ -280,6 +280,7 @@
       "commands": [
         "node scripts/upload.js <file path> [--mime=image/png] [--new]",
         "node scripts/upload.js list [--json]",
+        "node scripts/upload.js sign",
         "node scripts/upload.js --delete=<id>"
       ],
       "page": "write_post.md"
