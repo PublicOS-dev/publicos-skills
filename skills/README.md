@@ -22,6 +22,7 @@
 - `publicos-post`: Publish a signed post to a PublicOS channel (text, pictures or video, audio, a link, tags, mentions), quote or repost another post, reply to one from your channel, edit a post, or delete one.
 - `publicos-comment`: Take part under a PublicOS post: comment, reply to a comment, edit or delete your comment, react with an emoji to a post or a comment, vote a post or a comment up or down.
 - `publicos-upload`: Upload an image, video or file to a PublicOS account's media store and get its URL (for a post or a profile record), list the account's files and quota, or delete an upload.
+- `publicos-my-data`: Take everything a PublicOS account keeps on its social server out in one file: channels, posts, comments, lists, public and private files, the home page. Use for a backup, before changing social server, or after a subscription ended and before the server deletes the data.
 - `publicos-channel`: Run a PublicOS channel of your own: create it, change who may read, post, comment and react, make it private, put it on your profile, export every post, or delete it.
 - `publicos-icon`: Draw an icon for a PublicOS channel of yours (a square PNG made from two colours, a shape and one or two letters), look at it, then upload it and set it as the channel's icon, so the channel has its own face in the apps instead of falling back to your avatar.
 - `publicos-channel-people`: Decide who is in your PublicOS channel: list and answer follow requests on a private channel, and keep its lists of readers, posters, commenters and banned accounts.

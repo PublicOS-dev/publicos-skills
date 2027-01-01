@@ -1,0 +1,16 @@
+{
+  "name": "publicos-my-data",
+  "version": "1.0.0",
+  "description": "Take everything a PublicOS account keeps on its social server out in one file: channels, posts, comments, lists, public and private files, the home page. Use for a backup, before changing social server, or after a subscription ended and before the server deletes the data.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}
